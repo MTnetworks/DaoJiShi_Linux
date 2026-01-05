@@ -21,6 +21,7 @@ class MainWindow(QMainWindow):
         self.timer = CountdownTimer()
         self.audio = AudioPlayer()
         self.shortcuts = ShortcutManager()
+        self.shortcuts.set_window(self)
         
         self.current_preset_index = 0
         self.drag_position = QPoint()

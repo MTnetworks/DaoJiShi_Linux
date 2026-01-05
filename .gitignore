@@ -6,3 +6,6 @@ dist/
 .vscode/
 .idea/
 *.egg-info/
+*.spec
+*.deb
+dist_deb_build/

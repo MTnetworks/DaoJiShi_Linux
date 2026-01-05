@@ -1,5 +1,7 @@
 import json
 import os
+import sys
+import platform
 
 DEFAULT_SETTINGS = {
     "presets": [
@@ -8,14 +10,14 @@ DEFAULT_SETTINGS = {
         {"name": "15分钟", "duration": 900, "alert_time": 60, "flash_time": 10, "music": "app/source/time.mp3"}
     ],
     "shortcuts": {
-        "start_pause": "1",
-        "reset": "2",
-        "next_preset": "3",
-        "prev_preset": "4",
-        "toggle_window": "5",
-        "toggle_top": "6",
-        "opacity_up": "7",
-        "opacity_down": "8",
+        "start_pause": "f1",
+        "reset": "f2",
+        "next_preset": "f3",
+        "prev_preset": "f4",
+        "toggle_window": "f5",
+        "toggle_top": "ctrl+t",
+        "opacity_up": "f7",
+        "opacity_down": "f8",
         "mute": "ctrl+m"
     },
     "window": {
@@ -44,9 +46,29 @@ DEFAULT_SETTINGS = {
 }
 
 class Settings:
-    def __init__(self, config_file="config.json"):
-        self.config_file = config_file
+    def __init__(self):
+        self.config_file = self._get_config_path()
         self.data = self.load()
+
+    def _get_config_path(self):
+        """Get platform-specific config path"""
+        if platform.system() == "Windows":
+            # Check if running in portable mode (config next to executable)
+            local_config = "config.json"
+            if os.path.exists(local_config):
+                return local_config
+            # Otherwise use AppData
+            app_data = os.getenv('APPDATA')
+            config_dir = os.path.join(app_data, "DaoJiShi")
+        else:
+            # Linux/Mac: ~/.config/DaoJiShi/config.json
+            home = os.path.expanduser("~")
+            config_dir = os.path.join(home, ".config", "DaoJiShi")
+        
+        if not os.path.exists(config_dir):
+            os.makedirs(config_dir, exist_ok=True)
+            
+        return os.path.join(config_dir, "config.json")
 
     def load(self):
         if not os.path.exists(self.config_file):

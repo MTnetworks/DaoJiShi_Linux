@@ -31,8 +31,8 @@
         "mute": "ctrl+m"
     },
     "window": {
-        "width": 333,
-        "height": 252,
+        "width": 335,
+        "height": 251,
         "opacity": 1.0,
         "topmost": true,
         "x": 742,

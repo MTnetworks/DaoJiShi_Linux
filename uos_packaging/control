@@ -1,0 +1,9 @@
+Package: DaoJiShi
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: arm64
+Maintainer: Developer <dev@example.com>
+Description: 倒计时工具
+ 专为会议、演讲、比赛设计的倒计时工具。
+ 它具备简洁现代的界面、强大的自定义功能和稳定的性能，能够帮助演讲者精确把控时间，同时支持透明背景悬浮显示，完美配合 PPT 演示使用。
