@@ -66,12 +66,6 @@
 ---
 *Developed with Python & PyQt5*
 
-## Windows 打包
-执行打包命令：
-```bash
-pyinstaller DaoJiShi.spec --clean --noconfirm
-```
-
 ## Linux (UOS/Deepin/Ubuntu) 打包指南
 
 本项目提供了构建 `.deb` 安装包的脚本，方便在 UOS、Deepin 或 Ubuntu 等基于 Debian 的系统上安装。
@@ -90,12 +84,12 @@ pyinstaller DaoJiShi.spec --clean --noconfirm
 
 2. **赋予脚本执行权限**
    ```bash
-   chmod +x build_deb.sh
+   chmod +x uos_packaging/build_deb.sh
    ```
 
 3. **执行打包脚本**
    ```bash
-   ./build_deb.sh
+   ./uos_packaging/build_deb.sh
    ```
    脚本会自动：
    - 安装依赖 (pyinstaller 等)
